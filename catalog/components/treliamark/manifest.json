@@ -1,0 +1,32 @@
+{
+  "name": "TreliaMark",
+  "purpose": "The semi-transparent Trelia mark on a free result: a T tile in brand and the name TRELIA in the display face, in the result's bottom-right corner, about 15 % of the shorter side wide. Flat, so the app can draw it over the result on screen and into a saved or shared image or every video frame.",
+  "tags": [
+    "mark",
+    "watermark",
+    "brand",
+    "result",
+    "media"
+  ],
+  "status": "draft",
+  "version": "1.0.0",
+  "variants": [
+    {
+      "name": "default",
+      "props": {
+        "width": "number: about 15 % of the result's shorter side"
+      }
+    }
+  ],
+  "tokens": [
+    "color.brand",
+    "color.on-brand",
+    "color.on-media",
+    "color.media-ground"
+  ],
+  "accessibility": "Hidden from VoiceOver: the result screen says in words that the result is free and carries the mark. Its size follows the result, never Dynamic Type, because it is part of the picture.",
+  "figma_node": "",
+  "platforms": {
+    "swiftui": "swiftui/TreliaMark.swift"
+  }
+}
