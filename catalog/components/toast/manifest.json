@@ -1,5 +1,5 @@
 {
-  "purpose": "A short message after an action, floating above the content for a moment.",
+  "purpose": "A short message after an action, floating above the content for a moment. One centred line, or (1.1) a heading with an optional detail line and an optional leading view such as a logo tile or an icon.",
   "tags": [
     "toast",
     "message",
@@ -13,21 +13,33 @@
       "props": {
         "message": "string"
       }
+    },
+    {
+      "name": "detail",
+      "props": {
+        "message": "string",
+        "detail": "string: optional second line in type.caption, color.text-2",
+        "leading": "view: optional, the caller's logo tile or icon, sized by the caller"
+      }
     }
   ],
   "tokens": [
     "color.surface-2",
     "color.line",
     "color.text-1",
+    "color.text-2",
     "type.body",
+    "type.label",
+    "type.caption",
     "space.2",
+    "space.3",
     "space.4",
     "radius.pill"
   ],
-  "accessibility": "The caller posts it as a VoiceOver announcement when it appears. Wraps at large text sizes. It holds no action, so it can be missed safely.",
+  "accessibility": "The caller posts it as a VoiceOver announcement when it appears; message and detail are read as one element, the leading view is hidden. Wraps at large text sizes. It holds no action, so it can be missed safely.",
   "name": "Toast",
   "status": "draft",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "figma_node": "",
   "platforms": {
     "swiftui": "swiftui/Toast.swift"
