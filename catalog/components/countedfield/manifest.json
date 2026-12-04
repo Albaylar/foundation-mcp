@@ -1,0 +1,53 @@
+{
+  "purpose": "A labeled field of a web admin that shows how many characters of its limit are used, turns red with a sentence when over the limit (the text is still kept) or when a value is no longer allowed.",
+  "tags": [
+    "field",
+    "input",
+    "form",
+    "counter",
+    "admin",
+    "web"
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "props": {
+        "label": "string",
+        "value": "string"
+      }
+    },
+    {
+      "name": "over",
+      "props": {
+        "tone": "over",
+        "message": "string"
+      }
+    },
+    {
+      "name": "bad",
+      "props": {
+        "tone": "bad",
+        "badge": "string",
+        "message": "string"
+      }
+    }
+  ],
+  "tokens": [
+    "color.surface",
+    "color.line",
+    "color.danger",
+    "color.text-2",
+    "space.1",
+    "space.3",
+    "radius.field",
+    "type.caption"
+  ],
+  "accessibility": "A real input or textarea with its label; the red state also sets aria-invalid and links the message with aria-describedby; the count is text, not only color.",
+  "name": "CountedField",
+  "status": "draft",
+  "version": "1.0.0",
+  "figma_node": "",
+  "platforms": {
+    "web": "web/CountedField.tsx"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "purpose": "Every publish, rollback and takedown of an item in a web admin, newest first, read-only.",
+  "tags": [
+    "table",
+    "history",
+    "admin",
+    "web"
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "props": {
+        "rows": "[{key,version,action,by,when,review,trailing}]"
+      }
+    }
+  ],
+  "tokens": [
+    "color.surface-2",
+    "color.text-2",
+    "radius.card"
+  ],
+  "accessibility": "A real table with column and row headers.",
+  "name": "HistoryList",
+  "status": "draft",
+  "version": "1.0.0",
+  "figma_node": "",
+  "platforms": {
+    "web": "web/HistoryList.tsx"
+  }
+}

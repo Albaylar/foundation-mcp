@@ -37,9 +37,10 @@
   "accessibility": "Plain text read by VoiceOver; the icon and dot are hidden. Not a control, so it needs no minimum size. Its height grows with the text.",
   "name": "Pill",
   "status": "draft",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "figma_node": "",
   "platforms": {
-    "swiftui": "swiftui/Pill.swift"
+    "swiftui": "swiftui/Pill.swift",
+    "web": "web/Pill.tsx"
   }
 }

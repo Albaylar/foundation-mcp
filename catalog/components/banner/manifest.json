@@ -1,0 +1,51 @@
+{
+  "purpose": "A message above a web admin's content: an error (announced at once), a success or a note, with optional actions on the right.",
+  "tags": [
+    "banner",
+    "message",
+    "error",
+    "success",
+    "admin",
+    "web"
+  ],
+  "variants": [
+    {
+      "name": "error",
+      "props": {
+        "children": "node",
+        "actions": "node, optional"
+      }
+    },
+    {
+      "name": "success",
+      "props": {
+        "children": "node",
+        "actions": "node, optional"
+      }
+    },
+    {
+      "name": "info",
+      "props": {
+        "children": "node",
+        "actions": "node, optional"
+      }
+    }
+  ],
+  "tokens": [
+    "color.surface-2",
+    "color.line",
+    "color.danger",
+    "color.text-2",
+    "space.2",
+    "space.3",
+    "radius.card"
+  ],
+  "accessibility": "An error has role alert, the others role status; the mark (!, check, arrows) is hidden and always sits beside words.",
+  "name": "Banner",
+  "status": "draft",
+  "version": "1.0.0",
+  "figma_node": "",
+  "platforms": {
+    "web": "web/Banner.tsx"
+  }
+}

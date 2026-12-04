@@ -1,0 +1,42 @@
+{
+  "purpose": "The 6-digit code of an authenticator app in separate boxes, with a wrong-code state, in a web admin.",
+  "tags": [
+    "code",
+    "otp",
+    "two-factor",
+    "admin",
+    "web"
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "props": {
+        "value": "string"
+      }
+    },
+    {
+      "name": "wrong",
+      "props": {
+        "invalid": "true",
+        "message": "string"
+      }
+    }
+  ],
+  "tokens": [
+    "color.line",
+    "color.surface-2",
+    "color.danger",
+    "space.1",
+    "space.2",
+    "radius.field",
+    "type.caption"
+  ],
+  "accessibility": "A group with a name; each box is labeled with its number; digits only, auto-advance, Backspace goes back, a paste fills all; the wrong state sets aria-invalid and the message has role alert.",
+  "name": "CodeInput",
+  "status": "draft",
+  "version": "1.0.0",
+  "figma_node": "",
+  "platforms": {
+    "web": "web/CodeInput.tsx"
+  }
+}

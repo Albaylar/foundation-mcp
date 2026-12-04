@@ -1,0 +1,41 @@
+{
+  "purpose": "The funnel's screens of a web admin in order: choose one to open it, drag it or press Alt with an arrow key to move it, mark one that names a value no longer listed, and add a screen.",
+  "tags": [
+    "list",
+    "reorder",
+    "funnel",
+    "admin",
+    "web"
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "props": {
+        "rows": "[{key,title,kind,selected}]"
+      }
+    },
+    {
+      "name": "not-listed",
+      "props": {
+        "notListed": "bool"
+      }
+    }
+  ],
+  "tokens": [
+    "color.surface",
+    "color.line",
+    "color.brand-strong",
+    "color.text-2",
+    "color.danger",
+    "space.2",
+    "radius.field"
+  ],
+  "accessibility": "A list of buttons; the open one has aria-current; Alt+Up and Alt+Down move a row; a not-listed row says so in words.",
+  "name": "ScreenList",
+  "status": "draft",
+  "version": "1.0.0",
+  "figma_node": "",
+  "platforms": {
+    "web": "web/ScreenList.tsx"
+  }
+}

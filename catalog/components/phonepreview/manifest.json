@@ -1,0 +1,51 @@
+{
+  "purpose": "An approximate iPhone-size preview of one funnel step in a web admin, with English and Turkish tabs, the step counter, the draft's own words over the picture, an overflow mark where a text runs past its limit, and a note that it is approximate.",
+  "tags": [
+    "preview",
+    "phone",
+    "admin",
+    "web"
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "props": {
+        "lang": "en | tr",
+        "heading": "string",
+        "body": "string",
+        "picture": "url | null"
+      }
+    },
+    {
+      "name": "overflow",
+      "props": {
+        "headingFlag": "string, optional",
+        "bodyFlag": "string, optional"
+      }
+    }
+  ],
+  "tokens": [
+    "color.brand",
+    "color.on-brand",
+    "color.danger",
+    "color.on-danger",
+    "color.media-ground",
+    "color.on-media",
+    "color.line",
+    "color.text-1",
+    "color.text-2",
+    "color.surface",
+    "space.2",
+    "space.3",
+    "radius.pill",
+    "type.caption"
+  ],
+  "accessibility": "The language tabs are buttons with aria-pressed; an overflow is outlined and named in text; the note is visible text.",
+  "name": "PhonePreview",
+  "status": "draft",
+  "version": "1.0.0",
+  "figma_node": "",
+  "platforms": {
+    "web": "web/PhonePreview.tsx"
+  }
+}

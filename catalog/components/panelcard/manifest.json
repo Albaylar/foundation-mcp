@@ -1,0 +1,36 @@
+{
+  "purpose": "A surface card of a web admin with a small capital heading, holding a block of fields.",
+  "tags": [
+    "card",
+    "container",
+    "admin",
+    "web"
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "props": {
+        "title": "string, optional",
+        "children": "node"
+      }
+    }
+  ],
+  "tokens": [
+    "color.surface-2",
+    "color.line",
+    "color.text-2",
+    "space.3",
+    "space.4",
+    "space.5",
+    "radius.card",
+    "type.caption"
+  ],
+  "accessibility": "A labeled region named by its heading.",
+  "name": "PanelCard",
+  "status": "draft",
+  "version": "1.0.0",
+  "figma_node": "",
+  "platforms": {
+    "web": "web/PanelCard.tsx"
+  }
+}

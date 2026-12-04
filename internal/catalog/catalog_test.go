@@ -87,6 +87,9 @@ func TestCatalogSourcesMatchTheGeneratedTokenNames(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, comp := range c.Components {
+		if _, native := comp.Platforms["swiftui"]; !native {
+			continue // a web-only component has no Swift source to check
+		}
 		src, err := c.Source(comp, "swiftui")
 		if err != nil {
 			t.Fatal(err)

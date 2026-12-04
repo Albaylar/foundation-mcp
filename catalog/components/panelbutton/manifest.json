@@ -1,0 +1,55 @@
+{
+  "purpose": "The button of a web admin: a 40 px pill (32 px small) as primary, secondary, quiet or destructive, with a busy state that turns it off and names what is happening.",
+  "tags": [
+    "button",
+    "action",
+    "admin",
+    "web"
+  ],
+  "variants": [
+    {
+      "name": "primary",
+      "props": {
+        "children": "node"
+      }
+    },
+    {
+      "name": "secondary",
+      "props": {
+        "children": "node"
+      }
+    },
+    {
+      "name": "quiet",
+      "props": {
+        "children": "node",
+        "danger": "bool, optional"
+      }
+    },
+    {
+      "name": "destructive",
+      "props": {
+        "children": "node"
+      }
+    }
+  ],
+  "tokens": [
+    "color.brand",
+    "color.on-brand",
+    "color.surface-2",
+    "color.line",
+    "color.text-1",
+    "color.danger",
+    "color.on-danger",
+    "space.2",
+    "radius.pill"
+  ],
+  "accessibility": "A real button; busy sets aria-busy and disables it so a second click does nothing; the focus ring is the page's :focus-visible rule; text on the fill is at least 4.5:1.",
+  "name": "PanelButton",
+  "status": "draft",
+  "version": "1.0.0",
+  "figma_node": "",
+  "platforms": {
+    "web": "web/PanelButton.tsx"
+  }
+}

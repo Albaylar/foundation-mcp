@@ -1,0 +1,29 @@
+{
+  "purpose": "One color of a fixed list, as round swatches, in a web admin.",
+  "tags": [
+    "color",
+    "picker",
+    "admin",
+    "web"
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "props": {
+        "colors": "[{id,hex,name}]",
+        "value": "string | null"
+      }
+    }
+  ],
+  "tokens": [
+    "color.text-1"
+  ],
+  "accessibility": "A radio group; each swatch has the color's name as its label; arrow keys move and choose; the chosen swatch has a ring and aria-checked.",
+  "name": "SwatchPicker",
+  "status": "draft",
+  "version": "1.0.0",
+  "figma_node": "",
+  "platforms": {
+    "web": "web/SwatchPicker.tsx"
+  }
+}

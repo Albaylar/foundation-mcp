@@ -1,0 +1,53 @@
+{
+  "purpose": "Choose or drop one file in a web admin, with the file's name and facts, a refusal that lists each value against its limit, and an upload with progress and Cancel.",
+  "tags": [
+    "file",
+    "upload",
+    "drop",
+    "admin",
+    "web"
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "props": {
+        "name": "string",
+        "chooseLabel": "string"
+      }
+    },
+    {
+      "name": "refused",
+      "props": {
+        "refusals": "string[]"
+      }
+    },
+    {
+      "name": "uploading",
+      "props": {
+        "progress": "0 to 100",
+        "onCancel": "fn"
+      }
+    }
+  ],
+  "tokens": [
+    "color.line",
+    "color.danger",
+    "color.text-1",
+    "color.text-2",
+    "color.brand",
+    "color.brand-strong",
+    "space.2",
+    "space.4",
+    "radius.field",
+    "radius.pill",
+    "type.caption"
+  ],
+  "accessibility": "The choose button opens the system picker (keyboard reachable); a refusal has role alert; progress is a progressbar with a value and a name; Cancel is a real button.",
+  "name": "FileDrop",
+  "status": "draft",
+  "version": "1.0.0",
+  "figma_node": "",
+  "platforms": {
+    "web": "web/FileDrop.tsx"
+  }
+}

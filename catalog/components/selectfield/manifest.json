@@ -1,0 +1,46 @@
+{
+  "purpose": "A labeled dropdown of a fixed list in a web admin (a model, a placement); a value that is no longer listed stays selected and is marked in red with a sentence.",
+  "tags": [
+    "select",
+    "dropdown",
+    "form",
+    "admin",
+    "web"
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "props": {
+        "label": "string",
+        "value": "string",
+        "options": "[{value,label}]"
+      }
+    },
+    {
+      "name": "not-listed",
+      "props": {
+        "bad": "true",
+        "badge": "string",
+        "message": "string"
+      }
+    }
+  ],
+  "tokens": [
+    "color.surface",
+    "color.line",
+    "color.danger",
+    "color.text-2",
+    "space.1",
+    "space.3",
+    "radius.field",
+    "type.caption"
+  ],
+  "accessibility": "A real select with its label; the red state sets aria-invalid and links the badge and the sentence with aria-describedby; the browser's own list and keys are used.",
+  "name": "SelectField",
+  "status": "draft",
+  "version": "1.0.0",
+  "figma_node": "",
+  "platforms": {
+    "web": "web/SelectField.tsx"
+  }
+}

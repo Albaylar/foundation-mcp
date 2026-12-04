@@ -1,0 +1,45 @@
+{
+  "purpose": "The trends list of a web admin as a table, with skeleton rows while loading and a reorder mode where a focused row moves with the arrow keys or by dragging.",
+  "tags": [
+    "table",
+    "list",
+    "reorder",
+    "admin",
+    "web"
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "props": {
+        "rows": "[{id,title,kind,position,starts,ends,state,lastChange}]"
+      }
+    },
+    {
+      "name": "loading",
+      "props": {
+        "loading": "true"
+      }
+    },
+    {
+      "name": "reorder",
+      "props": {
+        "reorder": "{movingId,onMove,onDrop,hint}"
+      }
+    }
+  ],
+  "tokens": [
+    "color.surface-2",
+    "color.text-2",
+    "color.brand-strong",
+    "space.3",
+    "radius.card"
+  ],
+  "accessibility": "A real table with column headers; in reorder mode each row is focusable with a spoken hint, Up and Down move it and keep focus on it; the row being moved has an outline, not only a tint.",
+  "name": "ItemTable",
+  "status": "draft",
+  "version": "1.0.0",
+  "figma_node": "",
+  "platforms": {
+    "web": "web/ItemTable.tsx"
+  }
+}
