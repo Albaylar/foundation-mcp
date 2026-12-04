@@ -1,0 +1,44 @@
+{
+  "purpose": "The full-width band of a web admin that names the environment (production or development) and says in one sentence what a change does there; the same name as a tag inside every confirmation.",
+  "tags": [
+    "environment",
+    "band",
+    "tag",
+    "admin",
+    "web"
+  ],
+  "variants": [
+    {
+      "name": "band",
+      "props": {
+        "env": "production | development",
+        "name": "string",
+        "sentence": "string"
+      }
+    },
+    {
+      "name": "tag",
+      "props": {
+        "env": "production | development",
+        "name": "string"
+      }
+    }
+  ],
+  "tokens": [
+    "color.env-production",
+    "color.env-development",
+    "color.on-brand",
+    "space.3",
+    "space.5",
+    "radius.field",
+    "type.caption"
+  ],
+  "accessibility": "A labeled region whose name is the environment's name; the dot is hidden. Production and development differ by word and by color, never by color alone.",
+  "name": "EnvBar",
+  "status": "draft",
+  "version": "1.0.0",
+  "figma_node": "",
+  "platforms": {
+    "web": "web/EnvBar.tsx"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "purpose": "A modal confirmation of a web admin that traps focus and returns it, with the environment tag, a review check and a list of reasons a change was refused.",
+  "tags": [
+    "dialog",
+    "modal",
+    "confirmation",
+    "destructive",
+    "admin",
+    "web"
+  ],
+  "variants": [
+    {
+      "name": "confirmation",
+      "props": {
+        "title": "string",
+        "envTag": "node, optional",
+        "children": "node",
+        "actions": "node"
+      }
+    },
+    {
+      "name": "destructive",
+      "props": {
+        "title": "string",
+        "actions": "a destructive PanelButton"
+      }
+    },
+    {
+      "name": "review",
+      "props": {
+        "checked": "bool"
+      }
+    },
+    {
+      "name": "refused",
+      "props": {
+        "reasons": "[{id,text,where}]"
+      }
+    }
+  ],
+  "tokens": [
+    "color.surface",
+    "color.surface-2",
+    "color.line",
+    "color.text-1",
+    "color.text-2",
+    "color.danger",
+    "color.brand",
+    "space.2",
+    "space.3",
+    "space.4",
+    "space.5",
+    "radius.field",
+    "radius.media"
+  ],
+  "accessibility": "role dialog with aria-modal and its title as the name; focus moves in on open, Tab and Shift+Tab stay inside, Escape closes unless busy, focus returns on close; the review check is a real checkbox.",
+  "name": "Dialog",
+  "status": "draft",
+  "version": "1.0.0",
+  "figma_node": "",
+  "platforms": {
+    "web": "web/Dialog.tsx"
+  }
+}

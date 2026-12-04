@@ -1,0 +1,36 @@
+{
+  "purpose": "Two or three exclusive choices in a web admin, such as the environment on the sign-in page or the kind of a new trend.",
+  "tags": [
+    "choice",
+    "radio",
+    "admin",
+    "web"
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "props": {
+        "options": "[{id,label,fill?}]",
+        "value": "string"
+      }
+    }
+  ],
+  "tokens": [
+    "color.surface-2",
+    "color.line",
+    "color.text-1",
+    "color.text-2",
+    "color.surface",
+    "color.on-brand",
+    "radius.card",
+    "radius.field"
+  ],
+  "accessibility": "A radio group with a name; arrow keys move and choose; the chosen option has aria-checked and a fill.",
+  "name": "SegmentedControl",
+  "status": "draft",
+  "version": "1.0.0",
+  "figma_node": "",
+  "platforms": {
+    "web": "web/SegmentedControl.tsx"
+  }
+}

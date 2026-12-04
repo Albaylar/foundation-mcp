@@ -39,9 +39,10 @@
   "accessibility": "The caller posts it as a VoiceOver announcement when it appears; message and detail are read as one element, the leading view is hidden. Wraps at large text sizes. It holds no action, so it can be missed safely.",
   "name": "Toast",
   "status": "draft",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "figma_node": "",
   "platforms": {
-    "swiftui": "swiftui/Toast.swift"
+    "swiftui": "swiftui/Toast.swift",
+    "web": "web/Toast.tsx"
   }
 }

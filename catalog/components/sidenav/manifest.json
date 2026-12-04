@@ -1,0 +1,46 @@
+{
+  "purpose": "The side navigation of a web admin: brand, page links with the current page marked, and who is signed in. Folds into a Menu button when the window is narrow (200 % zoom).",
+  "tags": [
+    "navigation",
+    "admin",
+    "web"
+  ],
+  "variants": [
+    {
+      "name": "side",
+      "props": {
+        "items": "[{id,label,href,current}]",
+        "footer": "node"
+      }
+    },
+    {
+      "name": "folded",
+      "props": {
+        "menuLabel": "string"
+      }
+    }
+  ],
+  "tokens": [
+    "color.brand",
+    "color.on-brand",
+    "color.surface-2",
+    "color.line",
+    "color.text-1",
+    "color.text-2",
+    "space.2",
+    "space.3",
+    "space.4",
+    "space.5",
+    "radius.field",
+    "radius.pill",
+    "type.caption"
+  ],
+  "accessibility": "A nav landmark with a name; the current link has aria-current=page; the Menu button reports aria-expanded; every link is a real link.",
+  "name": "SideNav",
+  "status": "draft",
+  "version": "1.0.0",
+  "figma_node": "",
+  "platforms": {
+    "web": "web/SideNav.tsx"
+  }
+}

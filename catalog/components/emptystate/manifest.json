@@ -8,7 +8,7 @@
     "placeholder"
   ],
   "status": "draft",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "variants": [
     {
       "name": "default",
@@ -47,6 +47,7 @@
   "accessibility": "Without an action, one VoiceOver element reading the title and message. With an action, the title, message and action are separate elements, so the action can be reached. The poster shapes and icon are hidden from VoiceOver. Scrolls at text sizes where it does not fit, so no text is cut off.",
   "figma_node": "",
   "platforms": {
-    "swiftui": "swiftui/EmptyState.swift"
+    "swiftui": "swiftui/EmptyState.swift",
+    "web": "web/EmptyState.tsx"
   }
 }
