@@ -118,7 +118,7 @@ Lists the catalog. **Called before designing any control.**
 
 | Input | Values | |
 |---|---|---|
-| `platform` | `swiftui` / `flutter` / `compose` | optional; components with source for that platform |
+| `platform` | `swiftui` / `flutter` / `compose` / `web` | optional; components with source for that platform |
 | `tag` | text | optional, e.g. `form` |
 
 Output: `components[]` → `name`, `purpose`, `status`, `version`, `variants[]`, `platforms[]`, `tags[]`.
@@ -176,6 +176,7 @@ catalog/
       manifest.json                   the component's identity
       swiftui/Button.swift            SwiftUI implementation + #Preview
       flutter/button.dart             Flutter implementation
+      web/Button.tsx                  web implementation (React + TypeScript), only for components a web app uses
     text_field/  …
     card/        …
 ```
@@ -320,7 +321,7 @@ cd ~/Developer/foundation-mcp && go vet ./... && go test ./...
 
 The tool tests drive the server through an **in-memory MCP transport** with a real client, so they run end to end including schema validation. New tests are verified by sabotage: break the behavior and the test must turn red (the project-token tests were checked this way).
 
-CI (`.github/workflows/ci.yml`) runs `go vet`, `go test` and `--check`, and **really compiles the catalog**: `scripts/compile-catalog.sh` generates the token file and typechecks every SwiftUI component against the iOS SDK with Swift 6, once with the base tokens and once with `internal/catalog/testdata/project-tokens.json` (the base tokens never produce adaptive colors or fixed sizes), and runs `flutter analyze` on every Flutter component. String comparisons are not enough here: an early version generated a Swift enum named `Type`, which is reserved, and every test passed while nothing compiled.
+CI (`.github/workflows/ci.yml`) runs `go vet`, `go test` and `--check`, and **really compiles the catalog**: `scripts/compile-catalog.sh` generates the token file and typechecks every SwiftUI component against the iOS SDK with Swift 6, once with the base tokens and once with `internal/catalog/testdata/project-tokens.json` (the base tokens never produce adaptive colors or fixed sizes), runs `flutter analyze` on every Flutter component, and typechecks every web (TSX) component with TypeScript in strict mode (`scripts/compile-catalog.sh web`). String comparisons are not enough here: an early version generated a Swift enum named `Type`, which is reserved, and every test passed while nothing compiled.
 
 ## 11. Inside the code
 

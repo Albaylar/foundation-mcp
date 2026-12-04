@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Really compiles the catalog's components against the generated token file, so a
 # component or a token name that does not compile can never reach an app.
-# Usage: scripts/compile-catalog.sh swiftui|flutter   (from the repository root)
+# Usage: scripts/compile-catalog.sh swiftui|flutter|web   (from the repository root)
 set -euo pipefail
-platform="${1:?usage: compile-catalog.sh swiftui|flutter}"
+platform="${1:?usage: compile-catalog.sh swiftui|flutter|web}"
 root="$(pwd)"
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
@@ -41,6 +41,22 @@ dependencies:
 EOF
     flutter pub get
     flutter analyze --no-pub --no-fatal-infos
+    ;;
+  web)
+    # Web components are TSX files; typecheck them strictly with TypeScript.
+    shopt -s nullglob
+    files=(catalog/components/*/web/*.tsx)
+    if [ "${#files[@]}" -eq 0 ]; then
+      echo "no web components in the catalog yet; nothing to typecheck"
+    else
+      mkdir -p "$work/web/src"
+      cp "${files[@]}" "$work/web/src/"
+      cd "$work/web"
+      echo '{ "name": "catalog-check", "private": true, "type": "module" }' > package.json
+      echo '{ "compilerOptions": { "strict": true, "noEmit": true, "jsx": "react-jsx", "module": "esnext", "moduleResolution": "bundler", "target": "es2022", "lib": ["es2022", "dom", "dom.iterable"], "skipLibCheck": true }, "include": ["src"] }' > tsconfig.json
+      npm install --silent --no-audit --no-fund --save-exact typescript@7.0.2 react@19.3.1 react-dom@19.3.1 @types/react @types/react-dom
+      npx --no-install tsc -p tsconfig.json
+    fi
     ;;
   *)
     echo "unknown platform: $platform" >&2

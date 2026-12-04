@@ -15,7 +15,7 @@ import (
 
 // Register wires every tool, resource and prompt onto s.
 func Register(s *mcp.Server, c *catalog.Catalog) {
-	mcp.AddTool(s, &mcp.Tool{Name: "list_components", Description: "List the design-system components, optionally for one platform (swiftui, flutter, compose) or tag. Call this before designing any control."},
+	mcp.AddTool(s, &mcp.Tool{Name: "list_components", Description: "List the design-system components, optionally for one platform (swiftui, flutter, compose, web) or tag. Call this before designing any control."},
 		func(ctx context.Context, req *mcp.CallToolRequest, in ListIn) (*mcp.CallToolResult, ListOut, error) {
 			return nil, ListOut{Components: c.List(in.Platform, in.Tag)}, nil
 		})
@@ -79,7 +79,7 @@ const usePrompt = `Build the screen with the Foundation design system only.
 
 // Input and output types. jsonschema tags become the tool schema.
 type ListIn struct {
-	Platform string `json:"platform,omitempty" jsonschema:"swiftui, flutter or compose; empty = all"`
+	Platform string `json:"platform,omitempty" jsonschema:"swiftui, flutter, compose or web; empty = all"`
 	Tag      string `json:"tag,omitempty" jsonschema:"filter by tag, e.g. form"`
 }
 type ListOut struct {
@@ -88,7 +88,7 @@ type ListOut struct {
 
 type GetIn struct {
 	Name     string `json:"name" jsonschema:"component name, e.g. Button"`
-	Platform string `json:"platform" jsonschema:"swiftui, flutter or compose"`
+	Platform string `json:"platform" jsonschema:"swiftui, flutter, compose or web"`
 }
 type GetOut struct {
 	catalog.Manifest
