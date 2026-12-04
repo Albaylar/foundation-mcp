@@ -5,6 +5,7 @@ export type FItemRow = {
   id: string;
   thumb?: string | null;
   title: string;
+  href?: string; // the title opens this address
   kind: string;
   position: string; // "3", or "3 → 2" while the order is being changed
   starts: string;
@@ -110,7 +111,7 @@ export function FItemTable(props: {
                       aria-hidden="true"
                       style={{ width: 34, height: 50, borderRadius: "var(--x-radius-thumb)", flex: "none", background: r.thumb ? `center / cover url("${r.thumb}")` : "var(--x-grey-bezel)" }}
                     />
-                    {r.title}
+                    {r.href !== undefined ? <a href={r.href} style={{ color: "inherit", textDecoration: "none" }}>{r.title}</a> : r.title}
                   </span>
                 </td>
                 <td style={{ ...cell, color: "var(--color-text-2)" }}>{r.kind}</td>

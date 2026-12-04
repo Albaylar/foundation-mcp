@@ -18,6 +18,7 @@ export function FPanelButton(props: {
   busy?: boolean;
   disabled?: boolean;
   small?: boolean;
+  wide?: boolean; // full width, 48 px: a form's one action
   danger?: boolean;
   type?: "button" | "submit";
   onClick?: () => void;
@@ -26,7 +27,8 @@ export function FPanelButton(props: {
   const variant = props.variant ?? "secondary";
   const off = props.disabled === true || props.busy === true;
   const style: CSSProperties = {
-    height: props.small ? 32 : 40,
+    height: props.wide === true ? 48 : props.small ? 32 : 40,
+    width: props.wide === true ? "100%" : undefined,
     padding: "0 18px",
     borderRadius: "var(--radius-pill)",
     border: "1px solid",

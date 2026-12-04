@@ -17,7 +17,7 @@ export function FCountedField(props: {
   message?: string;
   tone?: FFieldTone;
   multiline?: boolean;
-  type?: "text" | "email" | "password";
+  type?: "text" | "email" | "password" | "number" | "datetime-local";
   autoComplete?: string;
   readOnly?: boolean;
   rows?: number;
