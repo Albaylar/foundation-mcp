@@ -15,7 +15,7 @@ import (
 )
 
 // Platforms the catalog may carry an implementation for.
-var Platforms = []string{"swiftui", "flutter", "compose"}
+var Platforms = []string{"swiftui", "flutter", "compose", "web"}
 
 // Token is one entry of the W3C Design Tokens file, flattened to "group.name".
 type Token struct {
@@ -359,7 +359,7 @@ func (c *Catalog) Register(m Manifest, sources map[string]string) error {
 	if m.Platforms == nil {
 		m.Platforms = map[string]string{}
 	}
-	ext := map[string]string{"swiftui": ".swift", "flutter": ".dart", "compose": ".kt"}
+	ext := map[string]string{"swiftui": ".swift", "flutter": ".dart", "compose": ".kt", "web": ".tsx"}
 	for p, src := range sources {
 		if !contains(Platforms, p) {
 			return fmt.Errorf("unknown platform %q", p)

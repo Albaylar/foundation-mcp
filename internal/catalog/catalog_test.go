@@ -96,3 +96,43 @@ func TestCatalogSourcesMatchTheGeneratedTokenNames(t *testing.T) {
 		}
 	}
 }
+
+// A component can carry a TSX source for the web next to its native ones.
+func TestWebPlatformSourceIsRegisteredAndListed(t *testing.T) {
+	root := t.TempDir()
+	raw, err := os.ReadFile("../../catalog/tokens.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(root, "tokens.json"), raw, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	c, err := Load(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	m := Manifest{Name: "Chip", Purpose: "x", Status: "draft", Version: "1.0.0", Tokens: []string{"color.brand"}}
+	if err := c.Register(m, map[string]string{"web": "export function Chip() { return null }\n"}); err != nil {
+		t.Fatalf("a web source must be accepted: %v", err)
+	}
+	comp, ok := c.Get("Chip")
+	if !ok {
+		t.Fatal("registered component not found")
+	}
+	if got := comp.Platforms["web"]; got != filepath.Join("web", "Chip.tsx") {
+		t.Errorf("web source must be a .tsx file, got %q", got)
+	}
+	if src, err := c.Source(comp, "web"); err != nil || !strings.Contains(src, "export function Chip") {
+		t.Errorf("web source must be readable: %q %v", src, err)
+	}
+	if len(c.List("web", "")) != 1 {
+		t.Error("List for platform web must find the component")
+	}
+	reloaded, err := Load(root)
+	if err != nil {
+		t.Fatalf("a catalog with a web component must load again: %v", err)
+	}
+	if len(reloaded.List("web", "")) != 1 {
+		t.Error("the web component must survive a reload")
+	}
+}
