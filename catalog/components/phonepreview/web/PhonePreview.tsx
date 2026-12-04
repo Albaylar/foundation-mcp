@@ -20,6 +20,7 @@ export function FPhonePreview(props: {
   headingFlag?: string;
   bodyFlag?: string;
   note: ReactNode;
+  steps?: { prevLabel: string; nextLabel: string; canPrev: boolean; canNext: boolean; onPrev: () => void; onNext: () => void };
 }) {
   const tab = (l: FPreviewLang) => (
     <button
@@ -96,6 +97,12 @@ export function FPhonePreview(props: {
           {props.action}
         </div>
       </div>
+      {props.steps !== undefined ? (
+        <div style={{ display: "flex", gap: "var(--space-2)" }}>
+          <StepButton label={props.steps.prevLabel} disabled={!props.steps.canPrev} onClick={props.steps.onPrev} />
+          <StepButton label={props.steps.nextLabel} disabled={!props.steps.canNext} onClick={props.steps.onNext} />
+        </div>
+      ) : null}
       <p style={{ margin: 0, fontSize: 12, color: "var(--color-text-2)", textAlign: "center", maxWidth: 300, lineHeight: "17px" }}>{props.note}</p>
     </aside>
   );
@@ -117,5 +124,27 @@ function FlagTag(props: { text: string }) {
     >
       {props.text}
     </span>
+  );
+}
+
+function StepButton(props: { label: string; disabled: boolean; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      disabled={props.disabled}
+      onClick={props.onClick}
+      style={{
+        height: 32,
+        padding: "0 14px",
+        borderRadius: "var(--radius-pill)",
+        border: "1px solid var(--color-line)",
+        background: "transparent",
+        color: "var(--color-text-1)",
+        fontWeight: 600,
+        opacity: props.disabled ? 0.45 : 1,
+      }}
+    >
+      {props.label}
+    </button>
   );
 }
