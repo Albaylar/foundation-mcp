@@ -1,5 +1,5 @@
 {
-  "purpose": "A small capsule of plain information: a status note, a fact about an item, or a label on media with a colored dot.",
+  "purpose": "A small capsule of plain information: a status note, a fact about an item, what a destructive action takes away (danger tint), or a label on media with a colored dot.",
   "tags": [
     "pill",
     "chip",
@@ -12,8 +12,9 @@
     {
       "name": "surface",
       "props": {
-        "text": "string",
-        "systemImage": "string, optional"
+        "text": "string or Text",
+        "systemImage": "string, optional",
+        "surfaceTint": "danger, optional"
       }
     },
     {
@@ -27,6 +28,8 @@
   "tokens": [
     "color.surface-2",
     "color.text-1",
+    "color.danger",
+    "color.line",
     "color.media-ground",
     "type.caption",
     "space.1",
@@ -34,10 +37,10 @@
     "space.3",
     "radius.pill"
   ],
-  "accessibility": "Plain text read by VoiceOver; the icon and dot are hidden. Not a control, so it needs no minimum size. Its height grows with the text.",
+  "accessibility": "Plain text read by VoiceOver; the icon and dot are hidden. The danger tint adds nothing to what is read, so the words must say what goes. Not a control, so it needs no minimum size. Its height grows with the text.",
   "name": "Pill",
   "status": "draft",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "figma_node": "",
   "platforms": {
     "swiftui": "swiftui/Pill.swift",
